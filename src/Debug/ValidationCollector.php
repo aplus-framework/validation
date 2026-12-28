@@ -68,7 +68,7 @@ class ValidationCollector extends Collector
         if (!isset($this->validation)) {
             return '<p>A Validation instance has not been set in this collector.</p>';
         }
-        \ob_start(); ?>
+        $this->obStart(); ?>
         <?= $this->renderValidations() ?>
         <?php $this->validatorsRules = $this->getValidatorsRules(); ?>
         <h1>Ruleset</h1>
@@ -76,7 +76,7 @@ class ValidationCollector extends Collector
         <h1>Validators Rules</h1>
         <?php
         echo $this->renderValidatorsRules();
-        return \ob_get_clean(); // @phpstan-ignore-line
+        return $this->obGetClean();
     }
 
     protected function renderValidations() : string
@@ -85,7 +85,7 @@ class ValidationCollector extends Collector
             return '<p>Validation did not run.</p>';
         }
         $count = \count($this->getData());
-        \ob_start(); ?>
+        $this->obStart(); ?>
         <p>Validation ran <?= $count ?> time<?= $count === 1 ? '' : 's' ?>.
         <p>
         <table>
@@ -127,7 +127,7 @@ class ValidationCollector extends Collector
             endforeach; ?>
             </tbody>
         </table>
-        <?php return \ob_get_clean(); // @phpstan-ignore-line
+        <?php return $this->obGetClean();
     }
 
     protected function renderRuleset() : string
@@ -135,7 +135,7 @@ class ValidationCollector extends Collector
         if (!$this->validation->getRules()) {
             return '<p>No rules have been set.</p>';
         }
-        \ob_start(); ?>
+        $this->obStart(); ?>
         <p>The following rules have been set:</p>
         <table>
             <thead>
@@ -167,7 +167,7 @@ class ValidationCollector extends Collector
             </tbody>
         </table>
         <?php
-        return \ob_get_clean(); // @phpstan-ignore-line
+        return $this->obGetClean();
     }
 
     protected function renderValidatorsRules() : string
@@ -204,7 +204,7 @@ class ValidationCollector extends Collector
             </tbody>
         </table>
         <?php
-        return \ob_get_clean(); // @phpstan-ignore-line
+        return $this->obGetClean();
     }
 
     /**
